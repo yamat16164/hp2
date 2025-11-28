@@ -57,6 +57,7 @@
     .calendar table{width:100%;border-collapse:collapse;color:#e6eef8}
     .calendar th, .calendar td{border:1px solid rgba(255,255,255,0.1);padding:8px;text-align:center}
     .calendar th{color:var(--accent)}
+    
 
     /* responsive */
     @media (max-width:980px){.hero{grid-template-columns:1fr;}.grid{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:repeat(2,1fr)} }
@@ -64,6 +65,7 @@
   </style>
 </head>
 <body>
+  
   <!-- 言語切替 -->
   <div class="lang-switch">
     <button onclick="setLanguage('ja')">日本語</button>
@@ -116,8 +118,10 @@
         <p style="color:var(--muted);max-width:60%" data-i18n="hero_desc">
           落ち着いた照明と音楽、専任スタッフがセッティングするフレーバーでゆったり過ごせます。毎週テーマ別イベント開催中。
         </p>
-        <div class="features" style="margin-top:18px">
-          <div class="feature" data-i18n="feature1">初心者歓迎</div>
+        <div class="features" style="margin-top:20px">
+          <div class="feature" data-i18n="feature1">初めて様歓迎</div>
+          <div class="feature" data-i18n="feature5">女性シーシャ、ドリンク完全無料</div>
+          <div class="feature" data-i18n="feature6">フード持ち込み可</div>
           <div class="feature" data-i18n="feature2">フレーバー20種類</div>
           <div class="feature" data-i18n="feature3">イベント多数</div>
           <div class="feature" data-i18n="feature4">飲み放題プランあり</div>
@@ -179,8 +183,8 @@
             </tbody>
           </table>
           <ul style="margin-top:10px;color:var(--muted)">
-            <li>毎週金曜：テーマ別相席（音楽・映画・スポーツなど）</li>
-            <li>第2土曜：ビギナーズナイト（初心者向け）</li>
+            <li data-i18n="event_friday">毎週金曜：テーマ別相席（音楽・映画・スポーツなど）</li>
+            <li data-i18n="event_2nd_sat">第2土曜：ビギナーズナイト（初めて様向け）</li>
           </ul>
         </div>
       </div>
@@ -216,26 +220,60 @@
   <script>
     // 男女比ダミー
     async function fetchCurrentCustomerData(){
-      try{
-        const data = {male: Math.floor(Math.random()*10), female: Math.floor(Math.random()*10)};
-        document.getElementById('maleCountTop').textContent = data.male;
-        document.getElementById('femaleCountTop').textContent = data.female;
-      }catch(e){console.error(e);}
+      const data = {male: Math.floor(Math.random()*10), female: Math.floor(Math.random()*10)};
+      document.getElementById('maleCountTop').textContent = data.male;
+      document.getElementById('femaleCountTop').textContent = data.female;
     }
     setInterval(fetchCurrentCustomerData, 10000);
     fetchCurrentCustomerData();
 
-    // 多言語対応
+    // 翻訳データ
     const translations = {
+      ja:{
+        header_desc:"落ち着いた出会いとシーシャの時間",
+        hero_lead:"渋谷・新宿・横浜エリアにある大人のための相席シーシャバー",
+        hero_title:"心地よい空間で、新しい出会いとシーシャを。",
+        hero_desc:"落ち着いた照明と音楽、専任スタッフがセッティングするフレーバーでゆったり過ごせます。毎週テーマ別イベント開催中。",
+        feature1:"初めて様歓迎",
+        feature2:"フレーバー20種類",
+        feature3:"イベント多数",
+        feature4:"飲み放題プランあり",
+        feature5:"女性シーシャ、ドリンク完全無料",
+        feature6:"フード持ち込み可",
+        male:"男性",
+        female:"女性",
+        menu_about:"店舗情報",
+        menu_menu:"メニュー",
+        menu_events:"イベント",
+        menu_access:"アクセス",
+        menu_gallery:"ギャラリー",
+        about_title:"店舗情報",
+        about_hours:"営業時間：18:00〜翌3:00（年中無休）",
+        about_closed:"定休日：不定休（貸切・イベント時あり）",
+        about_concept:"コンセプト：異業種の大人が自然に出会える空間。スタッフが相席のセッティングをサポートします。",
+        menu_title:"メニュー例",
+        menu_shisha:"シーシャ",
+        menu_drink:"ドリンク",
+        menu_plan:"プラン",
+        events_title:"イベントカレンダー",
+        event_friday:"毎週金曜：テーマ別相席（音楽・映画・スポーツなど）",
+        event_2nd_sat:"第2土曜：ビギナーズナイト（初めて様向け）",
+        gallery_title:"ギャラリー",
+        access_title:"アクセス",
+        access_station:"最寄り駅：●●駅 徒歩5分",
+        access_address:"住所：東京都○○区○○町1-2-3"
+      },
       en:{
         header_desc:"Relaxing encounters and shisha",
-        hero_lead:"A shisha bar for adults in Shibuya, Shinjuku, Yokohama",
-        hero_title:"Relaxing space for new encounters and shisha.",
-        hero_desc:"Enjoy soft lighting and music with flavors prepared by our staff. Weekly themed events available.",
-        feature1:"Beginner Friendly",
-        feature2:"20 Flavors",
-        feature3:"Many Events",
-        feature4:"All-you-can-drink Plan",
+        hero_lead:"Shisha Aiseki Bar for adults in Shibuya, Shinjuku, Yokohama",
+        hero_title:"Enjoy a comfortable space with new encounters and shisha.",
+        hero_desc:"Relax with ambient lighting and music while staff prepare your flavored shisha. Weekly themed events available.",
+        feature1:"Beginner friendly",
+        feature2:"20 flavor options",
+        feature3:"Many events",
+        feature4:"All-you-can-drink plan",
+        feature5:"Free shisha and drinks for women",
+        feature6:"Food allowed",
         male:"Male",
         female:"Female",
         menu_about:"About",
@@ -244,14 +282,32 @@
         menu_access:"Access",
         menu_gallery:"Gallery",
         about_title:"About",
-        about_hours:"Hours: 18:00–3:00 (Open all year)",
-        about_closed:"Closed: Irregular (Private/events may apply)",
-        about_concept:"Concept: A space where adults from various industries can meet naturally. Staff assist with seating.",
+        about_hours:"Hours: 18:00–3:00 (Open daily)",
+        about_closed:"Closed: Irregular (private events may apply)",
+        about_concept:"Concept: A space for adults from different industries to meet naturally. Staff assist in arranging seating.",
         menu_title:"Sample Menu",
         menu_shisha:"Shisha",
         menu_drink:"Drinks",
         menu_plan:"Plans",
         events_title:"Event Calendar",
-        events_desc:"Every Friday: themed encounters / 2nd Saturday: Beginners Night",
+        event_friday:"Every Friday: Themed encounters (music, movies, sports, etc.)",
+        event_2nd_sat:"2nd Saturday: Beginners' Night",
         gallery_title:"Gallery",
-       
+        access_title:"Access",
+        access_station:"Nearest station: ●● Station, 5-min walk",
+        access_address:"Address: 1-2-3, ○○-cho, ○○-ku, Tokyo"
+      }
+    };
+
+    function setLanguage(lang){
+      document.querySelectorAll('[data-i18n]').forEach(el=>{
+        const key = el.getAttribute('data-i18n');
+        if(translations[lang] && translations[lang][key]){
+          el.textContent = translations[lang][key];
+        }
+      });
+    }
+    setLanguage('ja'); // 初期は日本語
+  </script>
+</body>
+</html>
