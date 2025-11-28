@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shisha Aiseki Bar — シーシャ相席バー</title>
+  <meta name="description" content="落ち着いた空間で出会いとシーシャを楽しむ相席バー。イベント情報・アクセスはこちら。" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    :root{
+      --accent:#7b3fe4; 
+      --muted:#6b7280; 
+      --bg:#0f1724; 
+      --card:#0b1220; 
+      --glass:rgba(255,255,255,0.04);
+      --neon-pink:#ff6ec7;
+      --neon-blue:#4aa3ff;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:'Noto Sans JP',system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial; background:linear-gradient(180deg,#071427 0%, #071827 100%);color:#e6eef8}
+    a{color:var(--accent);text-decoration:none}
+    header{backdrop-filter: blur(6px);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0));position:sticky;top:0;z-index:40}
+    .nav{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#4aa3ff);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff}
+    nav ul{display:flex;gap:16px;list-style:none;margin:0;padding:0;align-items:center}
+    .btn{background:var(--accent);padding:9px 14px;border-radius:10px;color:white;font-weight:700}
+
+    .hero{max-width:1100px;margin:32px auto;padding:40px 20px;display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center}
+    .hero .lead{font-size:clamp(18px,2.2vw,20px);color:var(--muted);margin-bottom:12px}
+    .hero h1{font-size:clamp(28px,4.2vw,44px);margin:6px 0 14px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:18px;box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+
+    .features{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+    .feature{background:var(--glass);padding:8px 12px;border-radius:10px;font-size:14px;color:#dce8ff}
+
+    .sections{max-width:1100px;margin:28px auto;padding:0 20px;display:grid;gap:22px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .about p{color:var(--muted);line-height:1.7}
+
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+    .gallery img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+
+    footer{max-width:1100px;margin:40px auto;padding:18px 20px;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+
+    /* ネオン風男女比 */
+    .realtime-card {padding:20px;display:flex;gap:60px;justify-content:flex-start;align-items:center;text-align:center;font-weight:700;font-size:40px}
+    .realtime-card i{font-size:56px;margin-bottom:6px;display:block;text-shadow:0 0 10px #fff, 0 0 20px currentColor}
+
+    /* 言語切替ボタン */
+    .lang-switch{position:fixed;top:12px;right:12px;z-index:1000}
+    .lang-switch button{margin-left:6px;padding:10px 18px;border-radius:8px;border:none;background:var(--accent);color:white;cursor:pointer;font-weight:700;font-size:16px}
+
+    /* カレンダー */
+    .calendar{display:flex;flex-direction:column;gap:12px}
+    .calendar table{width:100%;border-collapse:collapse;color:#e6eef8}
+    .calendar th, .calendar td{border:1px solid rgba(255,255,255,0.1);padding:8px;text-align:center}
+    .calendar th{color:var(--accent)}
+
+    /* responsive */
+    @media (max-width:980px){.hero{grid-template-columns:1fr;}.grid{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width:560px){.nav{padding:10px}.brand span{display:none}.grid{grid-template-columns:1fr}.gallery img{height:120px}}
+  </style>
+</head>
+<body>
+  <!-- 言語切替 -->
+  <div class="lang-switch">
+    <button onclick="setLanguage('ja')">日本語</button>
+    <button onclick="setLanguage('en')">English</button>
+  </div>
+
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logo">SA</div>
+        <div>
+          <div style="font-weight:700">Shisha Aiseki Bar</div>
+          <div style="font-size:12px;color:var(--muted)" data-i18n="header_desc">落ち着いた出会いとシーシャの時間</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#about" data-i18n="menu_about">店舗情報</a></li>
+          <li><a href="#menu" data-i18n="menu_menu">メニュー</a></li>
+          <li><a href="#events" data-i18n="menu_events">イベント</a></li>
+          <li><a href="#access" data-i18n="menu_access">アクセス</a></li>
+          <li><a href="#gallery" data-i18n="menu_gallery">ギャラリー</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 上部男女比表示 -->
+  <section style="max-width:1100px;margin:20px auto;padding:0 20px;">
+    <div class="realtime-card card">
+      <div style="color:var(--neon-blue)">
+        <i class="fas fa-male"></i>
+        <span id="maleCountTop">0</span>
+        <div data-i18n="male">男性</div>
+      </div>
+      <div style="color:var(--neon-pink)">
+        <i class="fas fa-female"></i>
+        <span id="femaleCountTop">0</span>
+        <div data-i18n="female">女性</div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <p class="lead" data-i18n="hero_lead">渋谷・新宿・横浜エリアにある大人のための相席シーシャバー</p>
+        <h1 data-i18n="hero_title">心地よい空間で、新しい出会いとシーシャを。</h1>
+        <p style="color:var(--muted);max-width:60%" data-i18n="hero_desc">
+          落ち着いた照明と音楽、専任スタッフがセッティングするフレーバーでゆったり過ごせます。毎週テーマ別イベント開催中。
+        </p>
+        <div class="features" style="margin-top:18px">
+          <div class="feature" data-i18n="feature1">初心者歓迎</div>
+          <div class="feature" data-i18n="feature2">フレーバー20種類</div>
+          <div class="feature" data-i18n="feature3">イベント多数</div>
+          <div class="feature" data-i18n="feature4">飲み放題プランあり</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 店舗情報 -->
+    <section class="sections">
+      <div id="about" class="card about">
+        <h2 data-i18n="about_title">店舗情報</h2>
+        <p data-i18n="about_hours">営業時間：18:00〜翌3:00（年中無休）</p>
+        <p data-i18n="about_closed">定休日：不定休（貸切・イベント時あり）</p>
+        <p data-i18n="about_concept">コンセプト：異業種の大人が自然に出会える空間。スタッフが相席のセッティングをサポートします。</p>
+      </div>
+
+      <!-- メニュー -->
+      <div class="card" id="menu">
+        <h2 data-i18n="menu_title">メニュー例</h2>
+        <div style="display:flex;gap:18px;flex-wrap:wrap">
+          <div style="min-width:180px">
+            <strong data-i18n="menu_shisha">シーシャ</strong>
+            <ul style="color:var(--muted)">
+              <li>スタンダードプラン ¥1,800〜</li>
+              <li>プレミアムフレーバー ¥2,500〜</li>
+            </ul>
+          </div>
+          <div style="min-width:180px">
+            <strong data-i18n="menu_drink">ドリンク</strong>
+            <ul style="color:var(--muted)">
+              <li>ソフトドリンク ¥500〜</li>
+              <li>アルコール ¥700〜</li>
+            </ul>
+          </div>
+          <div style="min-width:180px">
+            <strong data-i18n="menu_plan">プラン</strong>
+            <ul style="color:var(--muted)">
+              <li>相席お試しプラン（90分）¥3,500</li>
+              <li>飲み放題付きプラン（120分）¥5,800</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- イベント -->
+      <div class="card" id="events">
+        <h2 data-i18n="events_title">イベントカレンダー</h2>
+        <div class="calendar card">
+          <table>
+            <thead>
+              <tr><th>日</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th>土</th></tr>
+            </thead>
+            <tbody>
+              <tr><td></td><td></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+              <tr><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
+              <tr><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td></tr>
+              <tr><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td></tr>
+              <tr><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td><td></td><td></td></tr>
+            </tbody>
+          </table>
+          <ul style="margin-top:10px;color:var(--muted)">
+            <li>毎週金曜：テーマ別相席（音楽・映画・スポーツなど）</li>
+            <li>第2土曜：ビギナーズナイト（初心者向け）</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ギャラリー -->
+      <div class="card" id="gallery">
+        <h2 data-i18n="gallery_title">ギャラリー</h2>
+        <div class="gallery">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&q=60&auto=format&fit=crop" alt="店内イメージ1" />
+          <img src="https://images.unsplash.com/photo-1541544741938-0af808871cc0?w=1200&q=60&auto=format&fit=crop" alt="店内イメージ2" />
+          <img src="https://images.unsplash.com/photo-1482192596544-9eb780fc7f66?w=1200&q=60&auto=format&fit=crop" alt="シーシャイメージ" />
+          <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=1200&q=60&auto=format&fit=crop" alt="イベントイメージ" />
+        </div>
+      </div>
+
+      <!-- アクセス -->
+      <div class="card" id="access">
+        <h2 data-i18n="access_title">アクセス</h2>
+        <p style="color:var(--muted)" data-i18n="access_station">最寄り駅：●●駅 徒歩5分</p>
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3241.9189208719296!2d139.69926911525884!3d35.658580380199!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188b45aee8f6ef%3A0x17dbbbf1e485c3aa!2z5p2x5Lqs44Gu44K544Ki44OV44Ot44K_44O844OJ44O844Or44K544OI!5e0!3m2!1sja!2sjp!4v1701152700000!5m2!1sja!2sjp"
+          width="100%" height="300" style="border:0;border-radius:8px;" allowfullscreen="" loading="lazy"></iframe>
+        <p style="margin-top:10px;color:var(--muted)" data-i18n="access_address">住所：東京都○○区○○町1-2-3</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>© Shisha Aiseki Bar — All rights reserved.</div>
+    <div style="display:flex;gap:12px"><a href="#">Instagram</a><a href="#">Twitter</a><a href="#">LINE</a></div>
+  </footer>
+
+  <script>
+    // 男女比ダミー
+    async function fetchCurrentCustomerData(){
+      try{
+        const data = {male: Math.floor(Math.random()*10), female: Math.floor(Math.random()*10)};
+        document.getElementById('maleCountTop').textContent = data.male;
+        document.getElementById('femaleCountTop').textContent = data.female;
+      }catch(e){console.error(e);}
+    }
+    setInterval(fetchCurrentCustomerData, 10000);
+    fetchCurrentCustomerData();
+
+    // 多言語対応
+    const translations = {
+      en:{
+        header_desc:"Relaxing encounters and shisha",
+        hero_lead:"A shisha bar for adults in Shibuya, Shinjuku, Yokohama",
+        hero_title:"Relaxing space for new encounters and shisha.",
+        hero_desc:"Enjoy soft lighting and music with flavors prepared by our staff. Weekly themed events available.",
+        feature1:"Beginner Friendly",
+        feature2:"20 Flavors",
+        feature3:"Many Events",
+        feature4:"All-you-can-drink Plan",
+        male:"Male",
+        female:"Female",
+        menu_about:"About",
+        menu_menu:"Menu",
+        menu_events:"Events",
+        menu_access:"Access",
+        menu_gallery:"Gallery",
+        about_title:"About",
+        about_hours:"Hours: 18:00–3:00 (Open all year)",
+        about_closed:"Closed: Irregular (Private/events may apply)",
+        about_concept:"Concept: A space where adults from various industries can meet naturally. Staff assist with seating.",
+        menu_title:"Sample Menu",
+        menu_shisha:"Shisha",
+        menu_drink:"Drinks",
+        menu_plan:"Plans",
+        events_title:"Event Calendar",
+        events_desc:"Every Friday: themed encounters / 2nd Saturday: Beginners Night",
+        gallery_title:"Gallery",
+       
